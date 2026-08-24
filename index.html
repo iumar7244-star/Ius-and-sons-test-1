@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SchoolJoin Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>SchoolJoin Portal</h1><p>Simple multi-school registration test</p></header>
+
+<main>
+<section id="home" class="card">
+  <h2>Welcome</h2>
+  <p>Schools can register and then sign in using their School ID and password.</p>
+  <button onclick="show('register')">Register School</button>
+  <button class="secondary" onclick="show('login')">School Login</button>
+  <button class="admin" onclick="show('admin')">Admin Panel</button>
+</section>
+
+<section id="register" class="card hidden">
+  <h2>Register School</h2>
+  <input id="rName" placeholder="School name">
+  <input id="rEmail" type="email" placeholder="School email">
+  <input id="rPhone" placeholder="Phone">
+  <input id="rPassword" type="password" placeholder="Password">
+  <button onclick="registerSchool()">Register</button>
+  <button class="secondary" onclick="show('home')">Back</button>
+  <p id="registerMsg"></p>
+</section>
+
+<section id="login" class="card hidden">
+  <h2>School Login</h2>
+  <input id="lId" placeholder="School ID">
+  <input id="lPassword" type="password" placeholder="Password">
+  <button onclick="loginSchool()">Login</button>
+  <button class="secondary" onclick="show('home')">Back</button>
+  <p id="loginMsg"></p>
+</section>
+
+<section id="dashboard" class="card hidden">
+  <h2 id="dashName">School Dashboard</h2>
+  <p><b>School ID:</b> <span id="dashId"></span></p>
+  <div class="stats">
+    <div><b id="studentCount">0</b><small>Students</small></div>
+    <div><b id="teacherCount">0</b><small>Teachers</small></div>
+  </div>
+  <h3>Announcements</h3>
+  <p>Welcome to your school dashboard.</p>
+  <button class="secondary" onclick="logout()">Logout</button>
+</section>
+
+<section id="admin" class="card hidden">
+  <h2>Platform Admin</h2>
+  <div id="schools"></div>
+  <button class="secondary" onclick="show('home')">Back</button>
+</section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
